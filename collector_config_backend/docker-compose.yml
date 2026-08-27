@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: collector_backend
+      POSTGRES_USER: collector_backend
+      POSTGRES_PASSWORD: collector_backend
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  web:
+    build: .
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      DB_ENGINE: django.db.backends.postgresql
+      DB_NAME: collector_backend
+      DB_USER: collector_backend
+      DB_PASSWORD: collector_backend
+      DB_HOST: db
+      DB_PORT: 5432
+      DJANGO_SECRET_KEY: local-dev-only
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+volumes:
+  pgdata:
